@@ -1,0 +1,7 @@
+.git
+.gitignore
+.nojekyll
+wrangler.jsonc
+README.md
+*.log
+.DS_Store

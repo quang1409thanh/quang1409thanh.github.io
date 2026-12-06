@@ -1,24 +1,1169 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Search and Check</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Quang Thành — Software Engineer (AI Agents &amp; MLOps)</title>
+  <meta name="description" content="Personal portfolio of Nguyễn Quang Thành (Thanh Nguyen Quang) — Software Engineer specializing in AI Agents, MLOps, C/C++ Unit Testing Automation, and Embedded Automotive IVI/CAN Testing at FPT Software.">
+  <meta name="author" content="Nguyễn Quang Thành">
+  <meta name="theme-color" content="#070a10" id="theme-color-meta">
+  <link rel="canonical" href="https://quang1409thanh.github.io/">
 
-  <body>
-    <h2></h2>
-    <h1>Check Điểm Thi THPT Quốc Gia 2023</h1>
-    <div class="iput">
-      <form id="searchForm">
-        <input type="search" id="searchInput" placeholder="Nhập số báo danh" />
-        <button type="button" id="checkButton">Check</button>
-      </form>
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://quang1409thanh.github.io/">
+  <meta property="og:title" content="Nguyễn Quang Thành — Software Engineer (AI Agents &amp; MLOps)">
+  <meta property="og:description" content="Architecting autonomous AI Agents for C/C++ Unit Testing, Embedded Automotive IVI/CAN System Testing, and MLOps CI/CD infrastructure.">
+  <meta property="og:image" content="https://quang1409thanh.github.io/assets/avatar.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nguyễn Quang Thành — Software Engineer (AI Agents &amp; MLOps)">
+  <meta name="twitter:description" content="AI Agents, MLOps, C/C++ UT Automation, and Embedded Automotive Testing — FPT Software &amp; UET-VNU alumnus.">
+  <meta name="twitter:image" content="https://quang1409thanh.github.io/assets/avatar.jpg">
+
+  <!-- Self-contained SVG Data URI Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23080b12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M17 44V20h5.2l11.6 15.6V20H39v24h-5L22.2 28.2V44H17zm27-19h6v19h-6V25zm0-5h6v3.5h-6V20z' fill='url(%23g)'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="home">
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Pointer Spotlight Ambient Glow -->
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Skip to Main Content -->
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Nguyễn Quang Thành — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9 22V10h2.8l6.4 8.5V10H21v12h-2.7L11.8 13.4V22H9z" fill="currentColor"/>
+            <circle cx="24" cy="9" r="2.2" class="brand-mark__dot"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">N.Q. Thành</span>
+          <span class="brand-sub" data-i18n="nav.roleBadge">AI Agents &amp; MLOps</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.ariaLabel">
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+        <a href="#honors" class="nav-link" data-i18n="nav.honors">Honors</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn cmd-trigger"
+          id="cmd-open-btn"
+          aria-label="Open Command Palette (Ctrl+K)"
+          data-i18n-aria="nav.cmdAria"
+          title="Ctrl+K"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="cmd-trigger__label" data-i18n="nav.cmdShort">Search</span>
+          <kbd class="kbd-chip kbd-shortcut-os" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to Vietnamese"
+          data-i18n-aria="nav.langAria"
+        >
+          <span class="lang-toggle__opt" data-lang-opt="en">EN</span>
+          <span class="lang-toggle__sep" aria-hidden="true">/</span>
+          <span class="lang-toggle__opt" data-lang-opt="vi">VI</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          data-i18n-aria="nav.themeAria"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+          data-i18n-aria="nav.menuAria"
+        >
+          <svg class="menu-icon menu-icon--open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="menu-icon menu-icon--close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div id="resultContainer"></div>
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation" data-i18n-aria="nav.mobileAria">
+        <a href="#about" class="mobile-drawer__link" data-i18n="nav.about">About</a>
+        <a href="#experience" class="mobile-drawer__link" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" class="mobile-drawer__link" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" class="mobile-drawer__link" data-i18n="nav.projects">Projects</a>
+        <a href="#honors" class="mobile-drawer__link" data-i18n="nav.honors">Honors</a>
+        <a href="#contact" class="mobile-drawer__link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <button type="button" class="btn btn--ghost btn--sm" data-copy-email>
+          <span data-i18n="actions.copyEmail">Copy Email</span>
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="mobile-cmd-btn">
+          <span data-i18n="actions.openCmd">Command Palette</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <script type="module" src="script.js"></script>
-  </body>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <!-- Left Identity & Narrative Column -->
+        <div class="hero-primary">
+          <div class="identity-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">FPT Software · Hanoi, Vietnam</span>
+          </div>
+
+          <div class="hero-profile-strip">
+            <div class="avatar-frame animated-border">
+              <img
+                src="./assets/avatar.jpg"
+                alt="Portrait of Nguyễn Quang Thành"
+                data-i18n-alt="hero.avatarAlt"
+                width="96"
+                height="120"
+                class="avatar-img"
+                decoding="async"
+              >
+            </div>
+            <div class="hero-profile-meta">
+              <p class="hero-eyebrow mono" data-i18n="hero.aka">Thanh Nguyen Quang</p>
+              <h1 class="hero-title">
+                <span class="hero-title__name">Nguyễn Quang Thành</span>
+                <span class="hero-title__role" data-i18n="hero.roleLine">Software Engineer — AI Agents &amp; MLOps</span>
+              </h1>
+            </div>
+          </div>
+
+          <p class="hero-summary" data-i18n="hero.summary">
+            Architecting autonomous AI Agents for C/C++ Unit Testing and embedded automotive IVI/CAN validation, backed by production MLOps CI/CD infrastructure and formal test-generation research at SQALab, UET-VNU.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#featured-systems" class="btn btn--primary">
+              <span data-i18n="hero.ctaProjects">Explore Systems &amp; Work</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn--secondary" data-copy-email>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+              <span data-i18n="actions.copyEmail">Copy Email</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="hero-print-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7"/>
+              </svg>
+              <span data-i18n="actions.printCv">Print CV</span>
+            </button>
+          </div>
+
+          <!-- Quick Copyable Contact Strip -->
+          <div class="hero-quick-links">
+            <button type="button" class="quick-chip" data-copy-email title="Copy email">
+              <span class="quick-chip__label mono">email</span>
+              <span class="quick-chip__value">thanhaxt342@gmail.com</span>
+            </button>
+            <button type="button" class="quick-chip" data-copy-phone title="Copy phone">
+              <span class="quick-chip__label mono" data-i18n="labels.phoneShort">phone</span>
+              <span class="quick-chip__value">(+84) 332258398</span>
+            </button>
+            <a class="quick-chip" href="https://github.com/quang1409thanh" target="_blank" rel="noopener noreferrer">
+              <span class="quick-chip__label mono">github</span>
+              <span class="quick-chip__value">@quang1409thanh</span>
+            </a>
+          </div>
+
+          <!-- Concrete Verified Credentials Strip -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-card__value mono">3.8<span class="stat-card__sub">/4.0</span></span>
+              <span class="stat-card__label" data-i18n="hero.statGpa">B.S. IT GPA · UET-VNU</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value mono">FPT Software</span>
+              <span class="stat-card__label" data-i18n="hero.statFpt">AI Agents · IVI/CAN · MLOps</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value mono">SQALab</span>
+              <span class="stat-card__label" data-i18n="hero.statResearch">C/C++ UT Data Research</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive AI Agent Telemetry Simulation Console -->
+        <aside class="hero-console-wrap" aria-label="Interactive AI Agent Telemetry Console" data-i18n-aria="console.ariaLabel">
+          <div class="telemetry-console animated-border">
+            <div class="console-header">
+              <div class="console-dots" aria-hidden="true">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--amber"></span>
+                <span class="dot dot--emerald"></span>
+              </div>
+              <div class="console-title mono">
+                <span class="console-title__prefix">sim://</span>
+                <span id="console-stream-name">ut-agent-cpp</span>
+              </div>
+              <div class="console-controls">
+                <span class="live-badge mono" id="console-live-badge" data-state="paused">
+                  <span class="live-badge__dot" aria-hidden="true"></span>
+                  <span id="console-live-text" data-i18n="console.paused">SIMULATION</span>
+                </span>
+                <button type="button" class="console-btn" id="console-play-btn" data-playing="false" aria-label="Play telemetry simulation" data-i18n-aria="console.playAria">
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" rx="1"/>
+                    <rect x="14" y="4" width="4" height="16" rx="1"/>
+                  </svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4v16l13-8z"/>
+                  </svg>
+                </button>
+                <button type="button" class="console-btn" id="console-step-btn" aria-label="Step to next trace event" data-i18n-aria="console.stepAria" title="Next step">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 5l9 7-9 7V5z"/>
+                    <path d="M18 5v14"/>
+                  </svg>
+                </button>
+                <button type="button" class="console-btn" id="console-restart-btn" aria-label="Restart telemetry trace" data-i18n-aria="console.restartAria" title="Restart">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                    <path d="M3 3v5h5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scenario Tabs -->
+            <div class="console-tabs" role="tablist" aria-label="Agent Telemetry Scenarios" data-i18n-aria="console.tabsAria">
+              <button type="button" class="console-tab is-active" role="tab" aria-selected="true" id="tab-ut" aria-controls="console-panel" data-scenario="ut" data-i18n="console.tabs.ut">
+                C/C++ UT Agent
+              </button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" id="tab-ivi" aria-controls="console-panel" data-scenario="ivi" data-i18n="console.tabs.ivi">
+                Automotive IVI / CAN
+              </button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" id="tab-mlops" aria-controls="console-panel" data-scenario="mlops" data-i18n="console.tabs.mlops">
+                MLOps CI/CD
+              </button>
+            </div>
+
+            <!-- Telemetry Metrics Strip -->
+            <div class="console-metrics">
+              <div class="console-metric">
+                <span class="console-metric__key mono" id="metric-k1" data-i18n="console.metrics.target">TARGET</span>
+                <span class="console-metric__val mono" id="metric-v1">can_frame_parser.cpp</span>
+              </div>
+              <div class="console-metric">
+                <span class="console-metric__key mono" id="metric-k2" data-i18n="console.metrics.protocol">ENGINE</span>
+                <span class="console-metric__val mono" id="metric-v2">AST + Symbolic Agent</span>
+              </div>
+              <div class="console-metric">
+                <span class="console-metric__key mono" id="metric-k3" data-i18n="console.metrics.result">MODEL STAGE</span>
+                <span class="console-metric__val mono accent" id="metric-v3">Step 1/5</span>
+              </div>
+            </div>
+
+            <!-- Trace Log Output -->
+            <div class="console-panel" id="console-panel" role="tabpanel" aria-labelledby="tab-ut" tabindex="0">
+              <span class="sr-only" id="console-live-announcer" aria-live="polite"></span>
+              <ol class="trace-log" id="console-log" aria-live="off">
+                <li class="trace-line is-visible">
+                  <span class="trace-time mono">00:00.12</span>
+                  <span class="trace-tag mono tag--info">[AST]</span>
+                  <span class="trace-msg">Parsing C/C++ translation unit and extracting CFG branch predicates.</span>
+                </li>
+              </ol>
+              <p class="console-idle-cue mono" id="console-idle-cue" data-i18n="console.idleCue">
+                Ready — press Play or Step to inspect all 5 workflow stages.
+              </p>
+              <div class="console-progress-wrap" aria-hidden="true">
+                <div class="console-progress-fill" id="console-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="console-footer">
+              <span class="mono console-footer__hint" id="console-footer-caption" data-i18n="console.caption">
+                Interactive model simulation · Press Play or Step to inspect workflow
+              </span>
+              <span class="mono console-footer__step" id="console-step-counter">1 / 5</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Engineering Pillars Bento Section -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker mono" data-i18n="about.kicker">01 // ENGINEERING PROFILE</span>
+          <h2 class="section-title" id="about-heading" tabindex="-1" data-i18n="about.title">Bridging Autonomous AI Agents, Embedded Validation &amp; MLOps</h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">
+            From academic research in automatic C/C++ test data generation at UET-VNU's SQALab to shipping autonomous testing agents and CI/CD ML infrastructure at FPT Software.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide" data-tilt data-reveal>
+            <div class="bento-card__badge mono" data-i18n="about.pillars.agentTag">AUTONOMOUS TESTING AGENTS</div>
+            <h3 class="bento-card__title" data-i18n="about.pillars.agentTitle">AI Agents for C/C++ &amp; Embedded Systems</h3>
+            <p class="bento-card__desc" data-i18n="about.pillars.agentDesc">
+              Architecting AI Agent systems that automate C/C++ Unit Testing workflows—generating test cases, executing test suites, and verifying outcomes for low-level software validation.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">C / C++ UT</span>
+              <span class="chip mono">AI Agents</span>
+              <span class="chip mono">Java / Python</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-tilt data-reveal data-delay="80">
+            <div class="bento-card__badge mono" data-i18n="about.pillars.iviTag">AUTOMOTIVE IVI / CAN</div>
+            <h3 class="bento-card__title" data-i18n="about.pillars.iviTitle">Hardware Target &amp; CAN Bus</h3>
+            <p class="bento-card__desc" data-i18n="about.pillars.iviDesc">
+              End-to-end automated system validation across digital instrument clusters (Meter) and Head Units (HU), interfacing directly over the CAN protocol.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">IVI</span>
+              <span class="chip mono">HU &amp; Meter</span>
+              <span class="chip mono">CAN Protocol</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-tilt data-reveal data-delay="140">
+            <div class="bento-card__badge mono" data-i18n="about.pillars.mlopsTag">MLOPS INFRASTRUCTURE</div>
+            <h3 class="bento-card__title" data-i18n="about.pillars.mlopsTitle">Model Deployment &amp; CI/CD</h3>
+            <p class="bento-card__desc" data-i18n="about.pillars.mlopsDesc">
+              Designing reproducible MLOps pipelines for training, deploying, and monitoring ML models directly inside automated automotive testing workflows.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">MLOps</span>
+              <span class="chip mono">Docker</span>
+              <span class="chip mono">CI/CD</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--accent" data-tilt data-reveal data-delay="200">
+            <div class="bento-card__badge mono" data-i18n="about.pillars.researchTag">SQALAB · UET-VNU</div>
+            <h3 class="bento-card__title" data-i18n="about.pillars.researchTitle">Research Foundation &amp; Academic Rigor</h3>
+            <p class="bento-card__desc" data-i18n="about.pillars.researchDesc">
+              Graduated with a 3.8 / 4.0 GPA in Information Technology from UET-VNU while researching automatic test data generation and co-developing Java-based C/C++ test tooling with FPT Software.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">GPA 3.8 / 4.0</span>
+              <span class="chip mono">SQALab</span>
+              <span class="chip mono">Full-term Scholarship</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section class="section section--alt" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="section-kicker mono" data-i18n="experience.kicker">02 // CAREER &amp; EDUCATION</span>
+            <h2 class="section-title" id="experience-heading" tabindex="-1" data-i18n="experience.title">Experience &amp; Academic Trajectory</h2>
+          </div>
+
+          <div class="filter-group filter-group--wrap" role="group" aria-label="Filter experience by organization" data-i18n-aria="experience.filterAria">
+            <button type="button" class="filter-pill is-active" data-exp-filter="all" aria-pressed="true" data-i18n="experience.filters.all">All (4)</button>
+            <button type="button" class="filter-pill" data-exp-filter="fpt" aria-pressed="false" data-i18n="experience.filters.fpt">FPT Software (3)</button>
+            <button type="button" class="filter-pill" data-exp-filter="research" aria-pressed="false" data-i18n="experience.filters.research">Research (1)</button>
+          </div>
+        </div>
+
+        <div class="exp-edu-layout">
+          <!-- Timeline -->
+          <div class="timeline" id="experience-timeline">
+            <!-- Item 1 -->
+            <article class="timeline-item" data-exp-group="fpt" data-reveal>
+              <div class="timeline-node" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <span class="timeline-org mono">FPT Software · Hanoi, Vietnam</span>
+                    <h3 class="timeline-role" data-i18n="experience.items.ut.role">Software Engineer — AI Agent for C/C++ Unit Testing</h3>
+                  </div>
+                  <span class="timeline-date mono is-current" data-i18n="experience.items.ut.date">Nov 2026 – Present</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li data-i18n="experience.items.ut.b1">Architected and developed an AI Agent system to automate the Unit Testing (UT) workflow for C/C++ codebases.</li>
+                  <li data-i18n="experience.items.ut.b2">Automated test case generation, execution, and result verification to improve reliability and efficiency in low-level C/C++ software validation.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip mono">AI Agents</span>
+                  <span class="chip mono">C / C++ UT</span>
+                  <span class="chip mono">Test Verification</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article class="timeline-item" data-exp-group="fpt" data-reveal data-delay="60">
+              <div class="timeline-node" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <span class="timeline-org mono">FPT Software · Hanoi, Vietnam</span>
+                    <h3 class="timeline-role" data-i18n="experience.items.ivi.role">Software Engineer — AI Agent for Automotive IVI System Testing</h3>
+                  </div>
+                  <span class="timeline-date mono" data-i18n="experience.items.ivi.date">Jan 2026 – Oct 2026</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li data-i18n="experience.items.ivi.b1">Designed and developed an autonomous AI Agent system for automated system test case execution on embedded automotive In-Vehicle Infotainment (IVI) platforms.</li>
+                  <li data-i18n="experience.items.ivi.b2">Integrated end-to-end automated testing across hardware target devices, including digital instrument clusters (Meter) and Head Units (HU), interfacing over the CAN protocol.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip mono">Automotive IVI</span>
+                  <span class="chip mono">CAN Protocol</span>
+                  <span class="chip mono">HU &amp; Meter</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article class="timeline-item" data-exp-group="fpt" data-reveal data-delay="120">
+              <div class="timeline-node" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <span class="timeline-org mono">FPT Software · Hanoi, Vietnam</span>
+                    <h3 class="timeline-role" data-i18n="experience.items.mlops.role">Software Engineer, MLOps</h3>
+                  </div>
+                  <span class="timeline-date mono" data-i18n="experience.items.mlops.date">Dec 2024 – Dec 2025</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li data-i18n="experience.items.mlops.b1">Developed an automated testing tool for embedded automotive software projects.</li>
+                  <li data-i18n="experience.items.mlops.b2">Designed and deployed AI infrastructure for integrating machine learning models into automated testing tools.</li>
+                  <li data-i18n="experience.items.mlops.b3">Implemented MLOps pipelines to manage model training, deployment, and monitoring in the CI/CD workflow.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip mono">MLOps</span>
+                  <span class="chip mono">ML Deployment</span>
+                  <span class="chip mono">CI/CD Pipelines</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 4 -->
+            <article class="timeline-item" data-exp-group="research" data-reveal data-delay="180">
+              <div class="timeline-node" aria-hidden="true"></div>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <span class="timeline-org mono" data-i18n="experience.items.sqalab.org">SQALab (Software Quality Assurance Laboratory), UET-VNU · Hanoi, Vietnam</span>
+                    <h3 class="timeline-role" data-i18n="experience.items.sqalab.role">Undergraduate Researcher</h3>
+                  </div>
+                  <span class="timeline-date mono" data-i18n="experience.items.sqalab.date">Feb 2023 – Dec 2024</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li data-i18n="experience.items.sqalab.b1">Researched automatic test data generation algorithms for unit testing.</li>
+                  <li data-i18n="experience.items.sqalab.b2">Participated in the development of automated testing tools for C/C++ source code (cooperation project with FPT Software), implemented in Java.</li>
+                </ul>
+                <div class="chip-row">
+                  <span class="chip mono">Java</span>
+                  <span class="chip mono">C / C++ AST</span>
+                  <span class="chip mono">Test Data Generation</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Education Card Column -->
+          <aside class="education-col" aria-label="Education" data-i18n-aria="education.ariaLabel">
+            <article class="edu-card animated-border" data-reveal data-delay="100">
+              <div class="edu-card__header">
+                <span class="edu-card__badge mono" data-i18n="education.kicker">EDUCATION</span>
+                <span class="edu-card__period mono" data-i18n="education.date">Sep 2021 – Dec 2024</span>
+              </div>
+              <h3 class="edu-card__degree" data-i18n="education.degree">B.S. in Information Technology</h3>
+              <p class="edu-card__school" data-i18n="education.institution">
+                UET-VNU (University of Engineering and Technology — Vietnam National University)
+              </p>
+              <p class="edu-card__location mono" data-i18n="education.location">Hanoi, Vietnam</p>
+
+              <div class="edu-gpa-box">
+                <div>
+                  <span class="edu-gpa-box__label" data-i18n="education.gpaLabel">Cumulative GPA</span>
+                  <strong class="edu-gpa-box__value mono">3.8 / 4.0</strong>
+                </div>
+                <div class="edu-gpa-meter" aria-hidden="true">
+                  <div class="edu-gpa-meter__fill"></div>
+                </div>
+              </div>
+
+              <div class="edu-highlights">
+                <p class="edu-highlights__title mono" data-i18n="education.focusTitle">Key Academic Focus</p>
+                <ul class="edu-highlights__list">
+                  <li data-i18n="education.f1">Software Quality Assurance &amp; Automated Test Generation (SQALab)</li>
+                  <li data-i18n="education.f2">Object-Oriented Analysis &amp; Design (OOAD), Cloud &amp; Distributed Web Systems</li>
+                  <li data-i18n="education.f3">Full-term Excellence Scholarship 2024 &amp; Student Research Award</li>
+                </ul>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="section-kicker mono" data-i18n="skills.kicker">03 // TECHNICAL MATRIX</span>
+            <h2 class="section-title" id="skills-heading" tabindex="-1" data-i18n="skills.title">Skills &amp; Engineering Stack</h2>
+          </div>
+          <p class="filter-status mono" id="skills-status" aria-live="polite" data-i18n="skills.statusAll">
+            Showing all 7 domains
+          </p>
+        </div>
+
+        <div class="filter-group filter-group--wrap" role="group" aria-label="Filter skills by category" data-i18n-aria="skills.filterAria" data-reveal>
+          <button type="button" class="filter-pill is-active" data-skill-filter="all" aria-pressed="true" data-i18n="skills.filters.all">All</button>
+          <button type="button" class="filter-pill" data-skill-filter="ai-mlops" aria-pressed="false" data-i18n="skills.filters.ai">AI &amp; MLOps</button>
+          <button type="button" class="filter-pill" data-skill-filter="embedded-testing" aria-pressed="false" data-i18n="skills.filters.embedded">Embedded &amp; Testing</button>
+          <button type="button" class="filter-pill" data-skill-filter="programming" aria-pressed="false" data-i18n="skills.filters.programming">Programming</button>
+          <button type="button" class="filter-pill" data-skill-filter="devops-backend" aria-pressed="false" data-i18n="skills.filters.devops">DevOps &amp; Backend</button>
+          <button type="button" class="filter-pill" data-skill-filter="frameworks-languages" aria-pressed="false" data-i18n="skills.filters.frameworks">Frameworks &amp; Languages</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- AI & MLOps -->
+          <article class="skill-card" data-skill-cat="ai-mlops" data-reveal>
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.ai.cat">AI &amp; MLOps</span>
+              <span class="skill-card__count mono">04</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">AI Agents</li>
+              <li class="skill-tag">MLOps</li>
+              <li class="skill-tag">ML Deployment</li>
+              <li class="skill-tag">CI/CD Pipelines</li>
+            </ul>
+          </article>
+
+          <!-- Embedded & Testing -->
+          <article class="skill-card" data-skill-cat="embedded-testing" data-reveal data-delay="50">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.embedded.cat">Embedded &amp; Testing</span>
+              <span class="skill-card__count mono">04</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">C/C++ Unit Testing Automation (UT)</li>
+              <li class="skill-tag">System Testing</li>
+              <li class="skill-tag">Embedded Automotive (IVI, HU, Meter)</li>
+              <li class="skill-tag">CAN Protocol</li>
+            </ul>
+          </article>
+
+          <!-- Programming -->
+          <article class="skill-card" data-skill-cat="programming" data-reveal data-delay="100">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.programming.cat">Programming</span>
+              <span class="skill-card__count mono">06</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">C</li>
+              <li class="skill-tag">C++</li>
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">PHP</li>
+              <li class="skill-tag">LaTeX</li>
+            </ul>
+          </article>
+
+          <!-- DevOps & VCS -->
+          <article class="skill-card" data-skill-cat="devops-backend" data-reveal data-delay="140">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.devops.cat">DevOps &amp; VCS</span>
+              <span class="skill-card__count mono">04</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">Docker</li>
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">SVN</li>
+              <li class="skill-tag">Postman</li>
+            </ul>
+          </article>
+
+          <!-- Back-end & DBMS -->
+          <article class="skill-card" data-skill-cat="devops-backend" data-reveal data-delay="180">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.backend.cat">Back-end &amp; DBMS</span>
+              <span class="skill-card__count mono">04</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">MySQL</li>
+              <li class="skill-tag">SQLite</li>
+              <li class="skill-tag">Nginx</li>
+              <li class="skill-tag">Apache</li>
+            </ul>
+          </article>
+
+          <!-- Frameworks -->
+          <article class="skill-card" data-skill-cat="frameworks-languages" data-reveal data-delay="220">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.frameworks.cat">Frameworks</span>
+              <span class="skill-card__count mono">03</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">Laravel</li>
+              <li class="skill-tag">React.js</li>
+              <li class="skill-tag">JavaFX</li>
+            </ul>
+          </article>
+
+          <!-- OS & Languages -->
+          <article class="skill-card" data-skill-cat="frameworks-languages" data-reveal data-delay="260">
+            <div class="skill-card__head">
+              <span class="skill-card__cat mono" data-i18n="skills.groups.os.cat">OS &amp; Languages</span>
+              <span class="skill-card__count mono">03</span>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">Linux</li>
+              <li class="skill-tag">Windows</li>
+              <li class="skill-tag" data-i18n="skills.englishLevel">English (B1)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Systems & Projects Section -->
+    <section class="section section--alt" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header" id="featured-systems" data-reveal>
+          <span class="section-kicker mono" data-i18n="featured.kicker">04 // FEATURED PRODUCTION &amp; RESEARCH SYSTEMS</span>
+          <h2 class="section-title" id="projects-heading" tabindex="-1" data-i18n="featured.title">Core AI Agent &amp; MLOps Architecture Work</h2>
+          <p class="section-subtitle" data-i18n="featured.subtitle">
+            Production systems engineered at FPT Software and research tooling built with SQALab (UET-VNU). Source code is proprietary where noted; verified public repositories follow below.
+          </p>
+        </div>
+
+        <div class="featured-grid" data-reveal>
+          <!-- Case Study 1 -->
+          <article class="featured-card animated-border">
+            <div class="featured-card__top">
+              <span class="featured-badge mono" data-i18n="featured.items.ut.badge">FPT Software · Nov 2026 – Present</span>
+              <span class="featured-visibility mono" data-i18n="featured.proprietary">Proprietary · No Public Repo</span>
+            </div>
+            <h3 class="featured-card__title" data-i18n="featured.items.ut.title">AI Agent for C/C++ Unit Testing (UT)</h3>
+            <p class="featured-card__desc" data-i18n="featured.items.ut.desc">
+              Architected and developed an AI Agent system automating the end-to-end Unit Testing workflow for low-level C/C++ codebases.
+            </p>
+            <div class="arch-flow">
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.input">INPUT</span>
+                <span class="arch-step__val" data-i18n="featured.items.ut.input">C/C++ source units &amp; interfaces</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.agent">AGENT WORKFLOW</span>
+                <span class="arch-step__val" data-i18n="featured.items.ut.agent">Test generation → execution → result verification</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.output">OUTCOME</span>
+                <span class="arch-step__val" data-i18n="featured.items.ut.output">Repeatable low-level C/C++ UT validation</span>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip mono">AI Agents</span>
+              <span class="chip mono">C / C++ UT</span>
+              <span class="chip mono">Automated Verification</span>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article class="featured-card animated-border">
+            <div class="featured-card__top">
+              <span class="featured-badge mono" data-i18n="featured.items.ivi.badge">FPT Software · Jan 2026 – Oct 2026</span>
+              <span class="featured-visibility mono" data-i18n="featured.proprietary">Proprietary · No Public Repo</span>
+            </div>
+            <h3 class="featured-card__title" data-i18n="featured.items.ivi.title">Autonomous IVI / CAN System Test Agent</h3>
+            <p class="featured-card__desc" data-i18n="featured.items.ivi.desc">
+              Designed an autonomous AI Agent executing system test cases on embedded automotive In-Vehicle Infotainment (IVI) hardware targets.
+            </p>
+            <div class="arch-flow">
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.input">INPUT</span>
+                <span class="arch-step__val" data-i18n="featured.items.ivi.input">Automotive IVI system test specifications</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.agent">AGENT WORKFLOW</span>
+                <span class="arch-step__val" data-i18n="featured.items.ivi.agent">Autonomous execution over CAN protocol</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.targets">TARGETS</span>
+                <span class="arch-step__val" data-i18n="featured.items.ivi.output">Digital clusters (Meter) &amp; Head Units (HU)</span>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip mono">Automotive IVI</span>
+              <span class="chip mono">CAN Protocol</span>
+              <span class="chip mono">HU &amp; Meter</span>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article class="featured-card animated-border">
+            <div class="featured-card__top">
+              <span class="featured-badge mono" data-i18n="featured.items.mlops.badge">FPT &amp; SQALab · Feb 2023 – Dec 2025</span>
+              <span class="featured-visibility mono" data-i18n="featured.proprietary">Proprietary · No Public Repo</span>
+            </div>
+            <h3 class="featured-card__title" data-i18n="featured.items.mlops.title">Automotive MLOps &amp; Test Automation Tooling</h3>
+            <p class="featured-card__desc" data-i18n="featured.items.mlops.desc">
+              Built MLOps CI/CD infrastructure integrating ML models into automotive testing tools, rooted in Java C/C++ test-generation research at SQALab.
+            </p>
+            <div class="arch-flow">
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.input">INPUT</span>
+                <span class="arch-step__val" data-i18n="featured.items.mlops.input">Embedded test projects &amp; C/C++ ASTs</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.pipeline">PIPELINE</span>
+                <span class="arch-step__val" data-i18n="featured.items.mlops.agent">Model training → CI/CD deployment → monitoring</span>
+              </div>
+              <div class="arch-step">
+                <span class="arch-step__label mono" data-i18n="featured.flow.output">OUTCOME</span>
+                <span class="arch-step__val" data-i18n="featured.items.mlops.output">ML-integrated automated test tooling</span>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip mono">MLOps</span>
+              <span class="chip mono">CI/CD</span>
+              <span class="chip mono">Java / Python</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header section-header--split projects-repos-header" data-reveal>
+          <div>
+            <span class="section-kicker mono" data-i18n="projects.kicker">VERIFIED OPEN-SOURCE &amp; ACADEMIC REPOSITORIES</span>
+            <h3 class="section-subtitle-heading" data-i18n="projects.title">Shipped Platforms, APIs &amp; Systems</h3>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Click any project card to inspect full architecture details or open its verified GitHub repository.
+            </p>
+          </div>
+          <p class="filter-status mono" id="projects-status" aria-live="polite" data-i18n="projects.statusAll">
+            Showing all 6 projects
+          </p>
+        </div>
+
+        <div class="filter-group filter-group--wrap" role="group" aria-label="Filter projects by category" data-i18n-aria="projects.filterAria" data-reveal>
+          <button type="button" class="filter-pill is-active" data-project-filter="all" aria-pressed="true" data-i18n="projects.filters.all">All</button>
+          <button type="button" class="filter-pill" data-project-filter="full-stack" aria-pressed="false" data-i18n="projects.filters.fullstack">Full-Stack</button>
+          <button type="button" class="filter-pill" data-project-filter="backend" aria-pressed="false" data-i18n="projects.filters.backend">Backend</button>
+          <button type="button" class="filter-pill" data-project-filter="systems" aria-pressed="false" data-i18n="projects.filters.systems">Systems / Games</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- 1. Garasale Project -->
+          <article class="project-card" data-project-id="garasale" data-project-cat="full-stack" data-tilt data-reveal>
+            <div class="project-card__top">
+              <span class="project-year mono">2024</span>
+              <span class="project-role mono" data-i18n="projects.items.garasale.role">Full-stack Developer</span>
+            </div>
+            <h4 class="project-card__title">Garasale Project</h4>
+            <p class="project-card__desc" data-i18n="projects.items.garasale.summary">
+              Comprehensive online goods marketplace built with PHP Laravel and deployed on Google Cloud Run, Cloud Storage, and Cloud SQL (MySQL).
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">PHP Laravel</span>
+              <span class="chip mono">Cloud Run</span>
+              <span class="chip mono">Cloud SQL</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="garasale">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/quang1409thanh/garasales" target="_blank" rel="noopener noreferrer" aria-label="Garasale Project GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Auction Online Project -->
+          <article class="project-card" data-project-id="auction" data-project-cat="full-stack" data-tilt data-reveal data-delay="50">
+            <div class="project-card__top">
+              <span class="project-year mono">2024</span>
+              <span class="project-role mono" data-i18n="projects.items.auction.role">Full-stack Developer</span>
+            </div>
+            <h4 class="project-card__title">Auction Online Project</h4>
+            <p class="project-card__desc" data-i18n="projects.items.auction.summary">
+              OOAD online auction platform in Laravel deployed on GCP, supporting registration, item management, real-time bidding, and payment integration.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">Laravel</span>
+              <span class="chip mono">GCP</span>
+              <span class="chip mono">OOAD / UML</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="auction">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/quang1409thanh/ooad" target="_blank" rel="noopener noreferrer" aria-label="Auction Online Project GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Magic Post -->
+          <article class="project-card" data-project-id="magicpost" data-project-cat="full-stack" data-tilt data-reveal data-delay="100">
+            <div class="project-card__top">
+              <span class="project-year mono">2023</span>
+              <span class="project-role mono" data-i18n="projects.items.magicpost.role">Full-stack Developer</span>
+            </div>
+            <h4 class="project-card__title">Magic Post</h4>
+            <p class="project-card__desc" data-i18n="projects.items.magicpost.summary">
+              Web-based delivery management platform featuring a Laravel REST API backend, React.js frontend, and MySQL database.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">Laravel</span>
+              <span class="chip mono">React.js</span>
+              <span class="chip mono">MySQL</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="magicpost">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/quang1409thanh/webApi" target="_blank" rel="noopener noreferrer" aria-label="Magic Post GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. MySound -->
+          <article class="project-card" data-project-id="mysound" data-project-cat="backend" data-tilt data-reveal data-delay="140">
+            <div class="project-card__top">
+              <span class="project-year mono">2023</span>
+              <span class="project-role mono" data-i18n="projects.items.mysound.role">Backend Developer</span>
+            </div>
+            <h4 class="project-card__title">MySound</h4>
+            <p class="project-card__desc" data-i18n="projects.items.mysound.summary">
+              Music application backend built with Laravel, integrating the YTMusic API for content access and SQLite for local device storage.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">Laravel</span>
+              <span class="chip mono">YTMusic API</span>
+              <span class="chip mono">SQLite</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="mysound">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/TORIOP23/MySound" target="_blank" rel="noopener noreferrer" aria-label="MySound GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Bomberman Game -->
+          <article class="project-card" data-project-id="bomberman" data-project-cat="systems" data-tilt data-reveal data-delay="180">
+            <div class="project-card__top">
+              <span class="project-year mono">2022</span>
+              <span class="project-role mono" data-i18n="projects.items.bomberman.role">Java Developer</span>
+            </div>
+            <h4 class="project-card__title">Bomberman Game</h4>
+            <p class="project-card__desc" data-i18n="projects.items.bomberman.summary">
+              Classic Bomberman desktop game developed collaboratively in Java and JavaSwing with tile-map entities, collisions, and AI opponents.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">Java</span>
+              <span class="chip mono">JavaSwing</span>
+              <span class="chip mono">OOP</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="bomberman">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/quang1409thanh/mybomberman" target="_blank" rel="noopener noreferrer" aria-label="Bomberman Game GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. BrickBreak Game -->
+          <article class="project-card" data-project-id="brickbreak" data-project-cat="systems" data-tilt data-reveal data-delay="220">
+            <div class="project-card__top">
+              <span class="project-year mono">2021</span>
+              <span class="project-role mono" data-i18n="projects.items.brickbreak.role">C++ Developer</span>
+            </div>
+            <h4 class="project-card__title">BrickBreak Game</h4>
+            <p class="project-card__desc" data-i18n="projects.items.brickbreak.summary">
+              Arcade BrickBreak desktop game built from scratch in C++ and SDL2 featuring custom game loop, physics collisions, and rendering.
+            </p>
+            <div class="chip-row">
+              <span class="chip mono">C++</span>
+              <span class="chip mono">SDL2</span>
+              <span class="chip mono">Game Loop</span>
+            </div>
+            <div class="project-card__actions">
+              <button type="button" class="card-detail-btn" data-open-project="brickbreak">
+                <span data-i18n="projects.inspect">Inspect Details</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="repo-link mono" href="https://github.com/quang1409thanh/projectcuoiki" target="_blank" rel="noopener noreferrer" aria-label="BrickBreak Game GitHub repository">
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors, Awards & Community Section -->
+    <section class="section" id="honors" aria-labelledby="honors-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker mono" data-i18n="honors.kicker">05 // RECOGNITION &amp; COMMUNITY</span>
+          <h2 class="section-title" id="honors-heading" tabindex="-1" data-i18n="honors.title">Honors, Scholarships &amp; Volunteering</h2>
+        </div>
+
+        <div class="honors-layout">
+          <div class="honors-grid">
+            <article class="honor-card" data-reveal>
+              <span class="honor-card__year mono">2024</span>
+              <h3 class="honor-card__title" data-i18n="honors.items.excellence.title">Full-term Excellence Scholarship 2024</h3>
+              <p class="honor-card__org mono" data-i18n="honors.items.excellence.org">UET-VNU · Hanoi, Vietnam</p>
+            </article>
+
+            <article class="honor-card" data-reveal data-delay="70">
+              <span class="honor-card__year mono">2024</span>
+              <h3 class="honor-card__title" data-i18n="honors.items.research.title">Awarded in the Faculty-Level Student Research Competition</h3>
+              <p class="honor-card__org mono" data-i18n="honors.items.research.org">UET-VNU · Hanoi, Vietnam</p>
+            </article>
+
+            <article class="honor-card" data-reveal data-delay="140">
+              <span class="honor-card__year mono">2024 · 2023 · 2022</span>
+              <h3 class="honor-card__title" data-i18n="honors.items.encouragement.title">Academic Encouragement Scholarship</h3>
+              <p class="honor-card__org mono" data-i18n="honors.items.encouragement.org">UET-VNU · Three Consecutive Years</p>
+            </article>
+          </div>
+
+          <aside class="community-card animated-border" data-reveal data-delay="160">
+            <div class="community-card__top">
+              <span class="community-card__tag mono" data-i18n="community.kicker">EXTRACURRICULAR &amp; COMMUNITY</span>
+              <span class="timeline-date mono is-current" data-i18n="community.date">Dec 2019 – Present</span>
+            </div>
+            <h3 class="community-card__title" data-i18n="community.role">Member — Hanoi Blood Association</h3>
+            <p class="community-card__location mono" data-i18n="community.location">Hanoi, Vietnam</p>
+            <p class="community-card__desc" data-i18n="community.desc">
+              Volunteered continuously in blood donation mobilization campaigns across Hanoi, supporting community outreach and donor coordination.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel animated-border" data-reveal>
+          <div class="contact-panel__intro">
+            <span class="section-kicker mono" data-i18n="contact.kicker">06 // DIRECT CHANNELS</span>
+            <h2 class="section-title" id="contact-heading" tabindex="-1" data-i18n="contact.title">Let's Connect on AI Agents, MLOps &amp; Systems Engineering</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">
+              Based in Hanoi, Vietnam. Reach out directly via email, phone, or GitHub — or print this portfolio as a clean CV snapshot.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-item__label mono" data-i18n="contact.emailLabel">EMAIL</span>
+              <a class="contact-item__value" href="mailto:thanhaxt342@gmail.com">thanhaxt342@gmail.com</a>
+              <button type="button" class="btn btn--secondary btn--sm" data-copy-email>
+                <span data-i18n="actions.copyEmail">Copy Email</span>
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label mono" data-i18n="contact.phoneLabel">PHONE</span>
+              <a class="contact-item__value mono" href="tel:+84332258398">(+84) 332258398</a>
+              <button type="button" class="btn btn--secondary btn--sm" data-copy-phone>
+                <span data-i18n="actions.copyPhone">Copy Phone</span>
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label mono">GITHUB</span>
+              <a class="contact-item__value mono" href="https://github.com/quang1409thanh" target="_blank" rel="noopener noreferrer">github.com/quang1409thanh</a>
+              <a class="btn btn--primary btn--sm" href="https://github.com/quang1409thanh" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="actions.visitGithub">Open GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p class="footer-name">Nguyễn Quang Thành <span class="mono footer-sub">(Thanh Nguyen Quang)</span></p>
+        <p class="footer-copy" data-i18n="footer.caption">
+          Built with self-contained HTML5, CSS3 &amp; Vanilla JS — zero external CDNs.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero" class="footer-link" data-i18n="footer.backToTop">Back to top ↑</a>
+        <button type="button" class="footer-link footer-link--btn" id="footer-cmd-btn">
+          <span data-i18n="actions.openCmd">Command Palette</span>
+          <kbd class="kbd-chip kbd-shortcut-os" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-summary" hidden>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <span class="modal-year mono" id="modal-year">2024</span>
+          <span class="modal-role mono" id="modal-role">Full-stack Developer</span>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close-btn" aria-label="Close project details" data-i18n-aria="modal.closeAria">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <h3 class="modal-title" id="modal-title">Project Title</h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-section">
+        <h4 class="modal-section__label mono" data-i18n="modal.highlightsLabel">IMPLEMENTATION HIGHLIGHTS</h4>
+        <ul class="modal-bullets" id="modal-bullets"></ul>
+      </div>
+      <div class="modal-section">
+        <h4 class="modal-section__label mono" data-i18n="modal.stackLabel">ARCHITECTURE &amp; STACK</h4>
+        <div class="chip-row" id="modal-tags"></div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn--primary" id="modal-repo-link" href="https://github.com/quang1409thanh" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="modal.openRepo">View Source on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="btn btn--ghost" id="modal-dismiss-btn" data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <h2 class="sr-only" id="cmd-title" data-i18n="cmd.title">Command Palette</h2>
+        <input
+          type="text"
+          class="cmd-input"
+          id="cmd-input"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="cmd-list"
+          aria-activedescendant=""
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a command or jump to section..."
+          data-i18n-placeholder="cmd.placeholder"
+          aria-label="Search commands"
+          data-i18n-aria="cmd.inputAria"
+        >
+        <button type="button" class="icon-btn cmd-close-btn" id="cmd-close-btn" aria-label="Close Command Palette" data-i18n-aria="cmd.closeAria">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Available commands"></ul>
+      <div class="cmd-footer mono">
+        <span data-i18n="cmd.hintNav">↑↓ Navigate · Enter Select · Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Region -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
 </html>
