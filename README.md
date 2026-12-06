@@ -11,7 +11,7 @@ Every push to `main` automatically deploys to both GitHub Pages (`pages-build-de
 
 ## Tiếng Việt (Tóm tắt)
 
-Trang hồ sơ cá nhân của **Nguyễn Quang Thành (Thanh Nguyen Quang)** — Kỹ sư Phần mềm chuyên về **AI Agents, MLOps, Tự động hóa Kiểm thử Đơn vị C/C++ (UT)** và **Kiểm thử Hệ thống Automotive IVI/CAN** tại **FPT Software**.
+Trang hồ sơ cá nhân của **Nguyễn Quang Thành (Thanh Nguyen Quang)** — Kỹ sư Phần mềm chuyên về **AI Agents, MLOps, Tự động hóa Kiểm thử Đơn vị C/C++ (UT)** và **Kiểm thử Hệ thống Automotive IVI/CAN**.
 
 - Không phụ thuộc thư viện/CDN ngoài (chạy offline và tương thích CSP nghiêm ngặt).
 - Hỗ trợ chuyển đổi song ngữ tức thì **EN / VI** và chế độ **Dark / Light** (lưu trong `localStorage`).
